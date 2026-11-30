@@ -73,16 +73,34 @@ export default function App() {
   };
 
   const submitInquiry = (event) => {
-    event.preventDefault();
-    setFormError("");
-    const phone = form.phone.replace(/\D/g, "");
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      setFormError("Please enter a valid 10-digit Indian mobile number.");
-      return;
-    }
-    // UI confirmation only. Connect this handler to your backend/API to store leads.
-    setSent(true);
-  };
+  event.preventDefault();
+  setFormError("");
+
+  const phone = form.phone.replace(/\D/g, "");
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    setFormError("Please enter a valid 10-digit Indian mobile number.");
+    return;
+  }
+
+  const whatsappNumber = "917000866198";
+
+  const whatsappMessage = `
+New Property Enquiry - ONYX INFRASPACE LLP
+
+Name: ${form.name}
+Mobile: ${form.phone}
+Property: ${form.property}
+Plot Size: ${form.plotSize || "Not specified"}
+Budget: ${form.budget || "Not specified"}
+Visit Date: ${form.visitDate || "Not specified"}
+Message: ${form.message || "No additional message"}
+`;
+
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(whatsappURL, "_blank");
+};
 
   const changeSlide = (direction) => {
     setSlide((current) => (current + direction + total) % total);
