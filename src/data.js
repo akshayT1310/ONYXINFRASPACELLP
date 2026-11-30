@@ -10,10 +10,13 @@ export const PROPERTIES = [
     price: "Request On Price",
     tag: "Bestseller",
 
-    img: "/images/swastik1.jpeg",
+    img: "/images/D4.jpeg",
     images: [
-      "/images/swastik1.jpeg",
-      "/images/swastik2.jpeg"
+      "/images/D1.jpeg",
+      "/images/D2.jpeg",
+      "/images/D3.jpeg",  
+      "/images/D5.jpeg",
+      "/images/D6.jpeg",
     ],
 
     desc: "Premium gated township with wide roads, parks, clubhouse and ready plots. Perfect for living and investment.",
@@ -46,7 +49,12 @@ export const PROPERTIES = [
 
     img: "/images/ShreeRam.png",
     images: [
-      "/images/ShreeRam.png"
+      "/images/v1.jpeg",
+      "/images/v2.jpeg",
+      "/images/v3.jpeg",
+      "/images/v4.jpeg",
+      "/images/v5.jpeg",
+      "/images/v6.jpeg",
     ],
 
     desc: "Luxury residential plots colony with clubhouse, swimming pool and green open spaces. Ready to build.",
@@ -79,7 +87,13 @@ export const PROPERTIES = [
 
     img: "/images/DreamHome.png",
     images: [
-      "/images/DreamHome.png"
+      
+      "/images/s1.png",
+      "/images/s2.png",
+      "/images/s3.png",
+      "/images/s4.png",
+      "/images/s5.png"
+      
     ],
 
     desc: "Premium farmhouse plots with open green land and large spaces for a farmhouse, weekend home and long-term investment.",
@@ -112,7 +126,19 @@ export const PROPERTIES = [
 
     img: "/images/G1.png",
     images: [
-      "/images/G2.png"
+      "/images/G1.png",
+      "/images/G2.png",
+      "/images/8.png",
+      "/images/9.png",
+      "/images/G3.png",
+      "/images/G4.png",
+      "/images/G5.png ",
+      "/images/G6.png",
+      "/images/G7.png",
+      "/images/G8.png",
+      "/images/10.png",
+      "/images/11.png",
+      
     ],
 
     desc: "Premium enclave near the bypass, designed for comfortable living and residential investment.",
@@ -131,7 +157,48 @@ export const PROPERTIES = [
       "School Nearby",
       "Loan Available"
     ]
-  }
+  },
+  
+  {
+    id: 5,
+    name: "Dream Homes ",
+    location: "Dream Homes, Ringnodiya , Indore",
+    area: "Dream Homes ",
+    price: "Request On Price",
+    tag: "Premium",
+
+    img: "/images/dm.jpeg",
+    images: [
+      "/images/dm.jpeg",
+     "/images/dm1.jpeg",
+     "/images/dm3.jpeg",
+     "/images/dm5.jpeg",
+     "/images/dm6.jpeg",
+     "/images/dm7.jpeg",
+     "/images/dm8.jpeg",
+     "/images/dm9.jpeg",  
+     "/images/dm10.jpeg",
+    
+    ],
+
+    desc: "Premium enclave near the bypass, designed for comfortable living and residential investment.",
+    nearby: "Bypass Touch • 5 min - Super Corridor • 10 min - Airport",
+
+    plots: [
+      { size: "900 sq.ft", price: "Request On Price", facing: "East", avail: "Available" },
+      { size: "1100 sq.ft", price: "Request On Price", facing: "West", avail: "Available" },
+      { size: "1350 sq.ft", price: "Request On Price", facing: "Corner", avail: "Few Left" }
+    ],
+
+    amenities: [
+      "Gated",
+      "Park",
+      "Temple",
+      "School Nearby",
+      "Loan Available"
+    ]
+  },
+  
 ];
 
 // Project locations

@@ -21,8 +21,14 @@ const initialForm = {
 
 export default function App() {
   const [slide, setSlide] = useState(0);
+  // Show one property at a time on phones/tablets; three at a time on desktop.
+  const [pageSize, setPageSize] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth <= 1000 ? 1 : 3
+  );
   const [paused, setPaused] = useState(false);
   const [selected, setSelected] = useState(null);
+  const [activeImage, setActiveImage] = useState(0);
+  const [galleryPaused, setGalleryPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [activeLoc, setActiveLoc] = useState(LOCATIONS?.[0] || null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,12 +40,22 @@ export default function App() {
   const founders = FOUNDERS || [];
   const locations = LOCATIONS || [];
   const faqs = FAQS || [];
-  const pageSize = 3;
   const total = Math.max(1, Math.ceil(properties.length / pageSize));
   const visible = useMemo(
     () => properties.slice(slide * pageSize, slide * pageSize + pageSize),
     [properties, slide]
   );
+
+  // Keep the property carousel responsive when the device rotates or resizes.
+  useEffect(() => {
+    const updatePageSize = () => setPageSize(window.innerWidth <= 1000 ? 1 : 3);
+    window.addEventListener("resize", updatePageSize);
+    return () => window.removeEventListener("resize", updatePageSize);
+  }, []);
+
+  useEffect(() => {
+    setSlide((current) => Math.min(current, Math.max(0, total - 1)));
+  }, [total]);
 
   useEffect(() => {
     if (paused || total <= 1) return undefined;
@@ -48,6 +64,20 @@ export default function App() {
     }, 4500);
     return () => window.clearInterval(timer);
   }, [paused, total]);
+
+  // Automatically rotate images while a property details modal is open.
+  useEffect(() => {
+    if (!selected || galleryPaused) return undefined;
+
+    const images = selected.images?.length ? selected.images : [selected.img];
+    if (images.length <= 1) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % images.length);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [selected, galleryPaused]);
 
   useEffect(() => {
     if (!selected) return undefined;
@@ -210,7 +240,10 @@ Message: ${form.message || "No additional message"}
                 <div className="property-grid" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
                   {visible.map((property) => (
                     <article className="property-card" key={property.id}>
-                      <button className="property-image-button" onClick={() => setSelected(property)} aria-label={`View ${property.name}`}>
+                      <button className="property-image-button" onClick={() => {
+  setActiveImage(0);
+  setSelected(property);
+}} aria-label={`View ${property.name}`}>
                         <img src={property.img} alt={property.name} loading="lazy" />
                         <span className="property-tag">{property.tag}</span>
                         <span className="image-arrow">↗</span>
@@ -225,7 +258,11 @@ Message: ${form.message || "No additional message"}
                         </div>
                         <div className="nearby-line">Nearby: {property.nearby}</div>
                         <div className="property-actions">
-                          <button className="text-link" onClick={() => setSelected(property)}>Explore property <span>↗</span></button>
+                          <button className="text-link" onClick={() => {
+                            setActiveImage(0);
+                            setGalleryPaused(false);
+                            setSelected(property);
+                          }}>Explore property <span>↗</span></button>
                           <a href={mapLink(property.location)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>View map ↗</a>
                         </div>
                       </div>
@@ -419,10 +456,73 @@ Message: ${form.message || "No additional message"}
       </footer>
 
       {selected && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setSelected(null)}>
+        <div className="modal-backdrop" role="presentation" onMouseDown={() => { setSelected(null); setGalleryPaused(false); }}>
           <div className="property-modal" role="dialog" aria-modal="true" aria-label={`${selected.name} details`} onMouseDown={(event) => event.stopPropagation()}>
-            <button className="modal-close" aria-label="Close details" onClick={() => setSelected(null)}>×</button>
-            <div className="modal-image"><img src={selected.img} alt={selected.name} /></div>
+            <button className="modal-close" aria-label="Close details" onClick={() => { setSelected(null); setGalleryPaused(false); }}>×</button>
+            <div className="modal-gallery">
+              <div className="modal-image">
+                <img
+                  src={(selected.images?.length ? selected.images : [selected.img])[activeImage]}
+                  alt={`${selected.name} image ${activeImage + 1}`}
+                />
+
+                {(selected.images?.length || 0) > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="gallery-arrow gallery-prev"
+                      aria-label="Previous image"
+                      onClick={() => {
+                        const imageCount = selected.images.length;
+                        setActiveImage((current) => (current - 1 + imageCount) % imageCount);
+                      }}
+                    >‹</button>
+                    <button
+                      type="button"
+                      className="gallery-arrow gallery-next"
+                      aria-label="Next image"
+                      onClick={() => {
+                        const imageCount = selected.images.length;
+                        setActiveImage((current) => (current + 1) % imageCount);
+                      }}
+                    >›</button>
+                  </>
+                )}
+
+                <span className="gallery-count">
+                  {activeImage + 1} / {(selected.images?.length || 1)}
+                </span>
+              </div>
+
+              {(selected.images?.length || 0) > 1 && (
+                <>
+                  <div className="gallery-thumbnails">
+                    {selected.images.map((image, index) => (
+                      <button
+                        type="button"
+                        key={`${image}-${index}`}
+                        className={activeImage === index ? "active" : ""}
+                        aria-label={`Show image ${index + 1}`}
+                        aria-pressed={activeImage === index}
+                        onClick={() => setActiveImage(index)}
+                      >
+                        <img src={image} alt={`${selected.name} thumbnail ${index + 1}`} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="gallery-toolbar">
+                    <span>Image {activeImage + 1} of {selected.images.length}</span>
+                    <button
+                      type="button"
+                      className="gallery-autoplay"
+                      onClick={() => setGalleryPaused((value) => !value)}
+                    >
+                      {galleryPaused ? "▶ Resume slideshow" : "Ⅱ Pause slideshow"}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
             <div className="modal-content">
               <div className="eyebrow">{selected.tag} · PROPERTY DETAILS</div>
               <h2>{selected.name}</h2>
