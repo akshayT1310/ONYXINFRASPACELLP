@@ -226,7 +226,13 @@ export const LOCATIONS = [
     count: "1 Project",
     note: "Premium Residential Enclave",
     query: "Dream Homes Gangotri, Indore"
-  }
+  },
+  {
+    area: "Dream Homes",
+    count: "1 Project",
+    note: "Premium Residential Enclave",
+    query: "Dream Homes, Ringnodiya , Indore"
+  },
 ];
 
 
