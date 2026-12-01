@@ -5,7 +5,7 @@ export const PROPERTIES = [
   {
     id: 1,
     name: "Dream Homes Swastik",
-    location: "Dream Homes Swastik, Indore",
+    location: "Barodiya, Indore",
     area: "Dream Homes Swastik",
     price: "Request On Price",
     tag: "Bestseller",
@@ -42,7 +42,7 @@ export const PROPERTIES = [
   {
     id: 2,
     name: "Dream Homes Shree Ram Vihar",
-    location: "Dream Homes Shree Ram Vihar, Indore",
+    location: "Ab Road, Ringnodiya, Indore",
     area: "Dream Homes Shree Ram Vihar",
     price: "Request On Price",
     tag: "New Launch",
@@ -80,7 +80,7 @@ export const PROPERTIES = [
   {
     id: 3,
     name: "Dream Homes Shivalay",
-    location: "Dream Homes Shivalay, Indore",
+    location: "Sanwer, Indore",
     area: "Dream Homes Shivalay",
     price: "Request On Price",
     tag: "Premium",
@@ -119,7 +119,7 @@ export const PROPERTIES = [
   {
     id: 4,
     name: "Dream Homes Gangotri",
-    location: "Dream Homes Gangotri, Indore",
+    location: "Barodiya Ema, Indore MP",
     area: "Dream Homes Gangotri",
     price: "Request On Price",
     tag: "Premium",
@@ -162,7 +162,7 @@ export const PROPERTIES = [
   {
     id: 5,
     name: "Dream Homes ",
-    location: "Dream Homes, Ringnodiya , Indore",
+    location: "Ringnodiya , Indore",
     area: "Dream Homes ",
     price: "Request On Price",
     tag: "Premium",
