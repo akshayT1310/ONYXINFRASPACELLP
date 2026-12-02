@@ -5,7 +5,7 @@ export const PROPERTIES = [
   {
     id: 1,
     name: "Dream Homes Swastik",
-    location: "Barodiya, Indore",
+    location: "Dream Homes Swastik, Indore",
     area: "Dream Homes Swastik",
     price: "Request On Price",
     tag: "Bestseller",
@@ -119,7 +119,7 @@ export const PROPERTIES = [
   {
     id: 4,
     name: "Dream Homes Gangotri",
-    location: "Barodiya Ema, Indore MP",
+    location: "Dream Homes Gangotri, Indore MP",
     area: "Dream Homes Gangotri",
     price: "Request On Price",
     tag: "Premium",
@@ -219,7 +219,7 @@ export const LOCATIONS = [
     area: "Dream Homes Shivalay",
     count: "1 Project",
     note: "Farmhouse Plots • Green Zone",
-    query: "Dream Homes Shivalay, Indore"
+    query: "sanwer, Indore"
   },
   {
     area: "Dream Homes Gangotri",
