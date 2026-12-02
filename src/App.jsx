@@ -52,6 +52,32 @@ export default function App() {
   const [sent, setSent] = useState(false);
   const [formError, setFormError] = useState("");
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const closeOnEscapeOrOutsideClick = (event) => {
+      if (event.type === "keydown" && event.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+
+      if (event.type === "pointerdown") {
+        const nav = document.querySelector(".main-nav");
+        const toggle = document.querySelector(".mobile-menu-button");
+        if (!nav?.contains(event.target) && !toggle?.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscapeOrOutsideClick);
+    document.addEventListener("pointerdown", closeOnEscapeOrOutsideClick);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscapeOrOutsideClick);
+      document.removeEventListener("pointerdown", closeOnEscapeOrOutsideClick);
+    };
+  }, [menuOpen]);
+
   const properties = PROPERTIES || [];
   const heroProperties = properties.slice(0, 5);
   const featuredProperty = heroProperties[heroSlide];
@@ -66,6 +92,27 @@ export default function App() {
     const updatePageSize = () => setPageSize(window.innerWidth <= 1000 ? 1 : 3);
     window.addEventListener("resize", updatePageSize);
     return () => window.removeEventListener("resize", updatePageSize);
+  }, []);
+
+  useEffect(() => {
+    const header = document.querySelector(".site-header");
+    const hero = document.querySelector(".hero-section");
+    if (!header || !hero) return undefined;
+
+    const updateHeaderBackground = () => {
+      const headerBounds = header.getBoundingClientRect();
+      const heroBounds = hero.getBoundingClientRect();
+      const overlapsHero = heroBounds.top < headerBounds.bottom && heroBounds.bottom > headerBounds.bottom;
+      header.classList.toggle("is-over-hero", overlapsHero);
+    };
+
+    updateHeaderBackground();
+    window.addEventListener("scroll", updateHeaderBackground, { passive: true });
+    window.addEventListener("resize", updateHeaderBackground);
+    return () => {
+      window.removeEventListener("scroll", updateHeaderBackground);
+      window.removeEventListener("resize", updateHeaderBackground);
+    };
   }, []);
 
   useEffect(() => {
@@ -126,7 +173,14 @@ export default function App() {
 
   const scrollTo = (id) => {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const navigateFromMenu = (event, id) => {
+    event.preventDefault();
+    window.history.pushState(null, "", `#${id}`);
+    scrollTo(id);
   };
 
   const updateForm = (event) => {
@@ -215,7 +269,7 @@ Message: ${form.message || "No additional message"}
         <div className="site-container nav-inner">
           <a className="brand" href="#home" aria-label="ONYX Infraspace home">
             <img
-              src="/images/logo.png"
+              src="/images/logo1.png"
               alt="ONYX Infraspace"
               className="brand-logo"
             />
@@ -226,18 +280,19 @@ Message: ${form.message || "No additional message"}
             type="button"
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
+            aria-controls="main-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span /><span /><span />
           </button>
 
-          <nav className={`main-nav ${menuOpen ? "is-open" : ""}`}>
-            <a href="#properties" onClick={() => setMenuOpen(false)}>Properties</a>
-            <a href="#locations" onClick={() => setMenuOpen(false)}>Locations</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>Our Story</a>
-            <a href="#founders" onClick={() => setMenuOpen(false)}>Leadership</a>
-            <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <nav id="main-navigation" className={`main-nav ${menuOpen ? "is-open" : ""}`}>
+            <a href="#properties" onClick={(event) => navigateFromMenu(event, "properties")}>Properties</a>
+            <a href="#locations" onClick={(event) => navigateFromMenu(event, "locations")}>Locations</a>
+            <a href="#about" onClick={(event) => navigateFromMenu(event, "about")}>Our Story</a>
+            <a href="#founders" onClick={(event) => navigateFromMenu(event, "founders")}>Leadership</a>
+            <a href="#faq" onClick={(event) => navigateFromMenu(event, "faq")}>FAQs</a>
+            <a href="#contact" onClick={(event) => navigateFromMenu(event, "contact")}>Contact</a>
           </nav>
           <button className="button button-dark nav-cta" onClick={() => scrollTo("contact")}>
             Schedule a Visit <span>↗</span>
@@ -252,7 +307,7 @@ Message: ${form.message || "No additional message"}
           <div className="site-container hero-content">
             <div className="hero-layout">
               <div className="hero-copy">
-                <div className="eyebrow eyebrow-light"><span /> LAND THAT MOVES YOU FORWARD</div>
+               
                 <h1>Find your place.<br />Build your future.</h1>
                 <p className="hero-description">
                   Discover thoughtfully planned plotted developments in Indore,
@@ -570,7 +625,7 @@ Message: ${form.message || "No additional message"}
             <div className="footer-brand-block">
               <a className="footer-logo-link" href="#home">
                 <img
-                  src="/images/logo.png"
+                  src="/images/logo1.png"
                   alt="ONYX Infraspace LLP"
                   className="footer-logo"
                 />
