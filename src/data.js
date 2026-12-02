@@ -42,7 +42,7 @@ export const PROPERTIES = [
   {
     id: 2,
     name: "Dream Homes Shree Ram Vihar",
-    location: "Ab Road, Ringnodiya, Indore",
+    location: "Dream Homes Shree Ram Vihar, Indore",
     area: "Dream Homes Shree Ram Vihar",
     price: "Request On Price",
     tag: "New Launch",
