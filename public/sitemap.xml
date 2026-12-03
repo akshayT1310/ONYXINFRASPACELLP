@@ -4,7 +4,7 @@
 
   <!-- Homepage -->
   <url>
-    <loc>https://onyxinfraspace.in/</loc>
+    <loc>https://onyxinfraspace.com/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -12,7 +12,7 @@
 
   <!-- About Section -->
   <url>
-    <loc>https://onyxinfraspace.in/#about</loc>
+    <loc>https://onyxinfraspace.com/#about</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -20,7 +20,7 @@
 
   <!-- Projects Section -->
   <url>
-    <loc>https://onyxinfraspace.in/#projects</loc>
+    <loc>https://onyxinfraspace.com/#projects</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -28,7 +28,7 @@
 
   <!-- Properties Section -->
   <url>
-    <loc>https://onyxinfraspace.in/#properties</loc>
+    <loc>https://onyxinfraspace.com/#properties</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

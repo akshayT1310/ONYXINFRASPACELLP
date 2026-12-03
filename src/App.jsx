@@ -308,6 +308,7 @@ Message: ${form.message || "No additional message"}
             <div className="hero-layout">
               <div className="hero-copy">
                
+               
                 <h1>Find your place.<br />Build your future.</h1>
                 <p className="hero-description">
                   Discover thoughtfully planned plotted developments in Indore,
